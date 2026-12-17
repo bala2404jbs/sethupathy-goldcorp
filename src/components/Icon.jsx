@@ -1,11 +1,11 @@
 import {
-  Coins, Gem, Diamond, Unlock, CalendarClock, ArrowLeftRight, TrendingUp, Banknote, BadgeCheck,
+  Coins, Gem, Diamond, Disc2, Unlock, CalendarClock, ArrowLeftRight, TrendingUp, Banknote, BadgeCheck,
   ScanSearch, Cpu, ShieldCheck, Wallet, BadgeIndianRupee, Microscope, Layers, Zap, Landmark, Building2,
   IndianRupee, CalendarRange, Repeat, Receipt, AlertTriangle, Scale, FileCheck2, HandCoins,
 } from 'lucide-react'
 
 const map = {
-  Coins, Gem, Diamond, Unlock, CalendarClock, ArrowLeftRight, TrendingUp, Banknote, BadgeCheck,
+  Coins, Gem, Diamond, Disc2, Unlock, CalendarClock, ArrowLeftRight, TrendingUp, Banknote, BadgeCheck,
   ScanSearch, Cpu, ShieldCheck, Wallet, BadgeIndianRupee, Microscope, Layers, Zap, Landmark, Building2,
   IndianRupee, CalendarRange, Repeat, Receipt, AlertTriangle, Scale, FileCheck2, HandCoins,
 }
