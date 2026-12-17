@@ -280,56 +280,66 @@ export default function BookingModal() {
                 </div>
               </div>
 
-              {mode === 'callback' ? (
-                <div className="field">
-                  <label htmlFor="bm-phone">{t('Your mobile number *', b.phoneLabel)}</label>
-                  <input
-                    id="bm-phone"
-                    type="tel"
-                    className="input"
-                    required
-                    placeholder="+91 98xxx xxxxx"
-                    value={phone}
-                    onChange={(e) => setPhone(e.target.value)}
-                  />
-                </div>
-              ) : (
-                <>
-                  <div className="bmodal__row">
+              <div className="bmodal__fields">
+                {mode === 'callback' ? (
+                  <>
                     <div className="field">
-                      <label>{t('Preferred day', b.dayLabel)}</label>
-                      <div className="seg">
-                        {DAYS.map((d, idx) => (
-                          <button key={d} type="button" className={dayIdx === idx ? 'on' : ''} onClick={() => setDayIdx(idx)}>
-                            {dayIdx === idx && <motion.span layoutId="bmodal-day" className="seg__bg" transition={{ duration: 0.35, ease }} />}
-                            <span>{isTa ? b.days[idx] : d}</span>
-                          </button>
-                        ))}
+                      <label htmlFor="bm-phone">{t('Your mobile number *', b.phoneLabel)}</label>
+                      <input
+                        id="bm-phone"
+                        type="tel"
+                        className="input"
+                        required
+                        placeholder="+91 98xxx xxxxx"
+                        value={phone}
+                        onChange={(e) => setPhone(e.target.value)}
+                      />
+                    </div>
+                    <p className="bmodal__hint muted">
+                      <PhoneCall size={14} />{' '}
+                      {isTa
+                        ? 'அலுவலக நேரத்தில் (திங்கள்–சனி 10 AM–7:30 PM IST) 5 நிமிடங்களில் எங்கள் மதிப்பீட்டாளர் அழைப்பார்.'
+                        : 'Our Gandhipuram valuator calls you back within 5 minutes during counter hours (Mon–Sat 10 AM–7:30 PM IST).'}
+                    </p>
+                  </>
+                ) : (
+                  <>
+                    <div className="bmodal__row">
+                      <div className="field">
+                        <label>{t('Preferred day', b.dayLabel)}</label>
+                        <div className="seg">
+                          {DAYS.map((d, idx) => (
+                            <button key={d} type="button" className={dayIdx === idx ? 'on' : ''} onClick={() => setDayIdx(idx)}>
+                              {dayIdx === idx && <motion.span layoutId="bmodal-day" className="seg__bg" transition={{ duration: 0.35, ease }} />}
+                              <span>{isTa ? b.days[idx] : d}</span>
+                            </button>
+                          ))}
+                        </div>
+                      </div>
+                      <div className="field">
+                        <label htmlFor="bm-slot">{t('Time window (IST)', b.slotLabel)}</label>
+                        <select id="bm-slot" className="input" value={slot} onChange={(e) => setSlot(e.target.value)}>
+                          {SLOTS.map((sl) => <option key={sl} value={sl}>{sl}</option>)}
+                        </select>
                       </div>
                     </div>
-                    <div className="field">
-                      <label htmlFor="bm-slot">{t('Time window (IST)', b.slotLabel)}</label>
-                      <select id="bm-slot" className="input" value={slot} onChange={(e) => setSlot(e.target.value)}>
-                        {SLOTS.map((sl) => <option key={sl} value={sl}>{sl}</option>)}
-                      </select>
-                    </div>
-                  </div>
 
-                  <div className="bmodal__row">
-                    <div className="field">
-                      <label htmlFor="bm-name">{t('Your name *', b.nameLabel)}</label>
-                      <input id="bm-name" className="input" required placeholder={t('e.g. Karthik', b.namePlaceholder)} value={name} onChange={(e) => setName(e.target.value)} />
-                    </div>
-                    <div className="field">
-                      <label htmlFor="bm-weight">{t('Approx. weight (optional)', b.weightLabel)}</label>
-                      <div className="numwrap">
-                        <input id="bm-weight" className="input" type="number" min={0} step="0.5" placeholder="25" value={weight} onChange={(e) => setWeight(e.target.value)} />
-                        <span>g</span>
+                    <div className="bmodal__row">
+                      <div className="field">
+                        <label htmlFor="bm-name">{t('Your name *', b.nameLabel)}</label>
+                        <input id="bm-name" className="input" required placeholder={t('e.g. Karthik', b.namePlaceholder)} value={name} onChange={(e) => setName(e.target.value)} />
+                      </div>
+                      <div className="field">
+                        <label htmlFor="bm-weight">{t('Approx. weight (optional)', b.weightLabel)}</label>
+                        <div className="numwrap">
+                          <input id="bm-weight" className="input" type="number" min={0} step="0.5" placeholder="25" value={weight} onChange={(e) => setWeight(e.target.value)} />
+                          <span>g</span>
+                        </div>
                       </div>
                     </div>
-                  </div>
-                </>
-              )}
+                  </>
+                )}
+              </div>
 
               <div className="bmodal__foot">
                 <span className="bmodal__trust"><ShieldCheck size={15} /> {t('Complete privacy · 1-min XRF check', b.trust)}</span>

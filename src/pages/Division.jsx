@@ -5,7 +5,7 @@ import { divisions, faq } from '../data/content'
 import { ta } from '../data/ta'
 import useLang from '../hooks/useLang'
 import { ParallaxImage, Reveal, SplitHeading } from '../components/motion'
-import { ContactStrip, FaqList, Marquee, PageHero, ServiceGrid } from '../components/Sections'
+import { FaqList, Marquee, PageHero, ServiceGrid } from '../components/Sections'
 import ShowroomCatalog from '../components/ShowroomCatalog'
 import './pages.css'
 
@@ -19,12 +19,19 @@ const extras = {
   jewellers: { title: 'Know your *purity*.', eyebrow: 'Hallmarked gold', Tool: PurityChart, props: { initialSpecimen: 'ring' }, faq: 'investing', marquee: ['Necklaces', 'Bangles', 'Jhumkas', 'Chains', 'Gold coins', 'Monthly chits', 'Digi Gold'] },
 }
 
+const divAltImg = {
+  gold: '/img/xrf-weighing.webp',
+  finance: '/img/takeover-coins.webp',
+  jewellers: '/img/showroom-lounge.webp',
+}
+
 export default function Division({ id }) {
   const { isTa, t } = useLang()
   const d = divisions.find((x) => x.id === id)
   const td = ta.divisions[id]
   const x = extras[id]
-  const faqItems = faq.find((f) => f.id === x.faq).items.slice(0, 6)
+  const faqData = isTa ? ta.faq : faq
+  const faqItems = faqData.find((f) => f.id === x.faq).items.slice(0, 6)
   const [first, ...rest] = d.name.split(' ')
   return (
     <>
@@ -36,7 +43,7 @@ export default function Division({ id }) {
           <div className="prose">
             {(isTa ? td.intro : d.intro).map((p, i) => <Reveal key={i} delay={i * 0.08}><p className={i === 0 ? 'lead lead--xl' : 'muted'}>{p}</p></Reveal>)}
           </div>
-          <ParallaxImage src={d.image} alt="" ratio="4 / 3" />
+          <ParallaxImage src={divAltImg[id] || d.image} alt={d.name} ratio="4 / 3" />
         </div>
       </section>
 
@@ -65,15 +72,13 @@ export default function Division({ id }) {
       <section className="section">
         <div className="container split">
           <div className="steps__sticky">
-            <Reveal><span className="eyebrow">Questions, answered</span></Reveal>
-            <SplitHeading className="h2" text="Good to *know*." />
-            <Reveal delay={0.2}><Link to={`/faq#${x.faq}`} className="btn btn-ghost">All FAQs <ArrowUpRight /></Link></Reveal>
+            <Reveal><span className="eyebrow">{t('Questions, answered', ta.home.faqEyebrow)}</span></Reveal>
+            <SplitHeading className="h2" text={t('Good to *know*.', 'தெரிந்து *கொள்ள வேண்டியவை*.')} />
+            <Reveal delay={0.2}><Link to={`/faq#${x.faq}`} className="btn btn-ghost">{t('All FAQs', ta.home.allFaqs)} <ArrowUpRight /></Link></Reveal>
           </div>
           <FaqList items={faqItems} />
         </div>
       </section>
-
-      <ContactStrip title={`Talk to *${d.name}*.`} />
     </>
   )
 }

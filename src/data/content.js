@@ -179,8 +179,8 @@ export const home = {
   pillars: [
     {
       icon: 'TrendingUp',
-      title: 'Up to 3% under the market price',
-      body: 'We buy your gold at the most advantageous conditions, up to 3% under the current market price. When you sell 24-carat gold in volumes over 3 kg, we buy it from you even more favourably.',
+      title: 'Zero melting cuts · Bulk 24K rates',
+      body: 'Every article is weighed transparently in front of you with zero hidden wastage deductions, plus preferential counter rates when selling 24K volumes above 3 kg.',
     },
     {
       icon: 'Banknote',

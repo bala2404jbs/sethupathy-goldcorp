@@ -15,9 +15,10 @@
   background: rgba(6, 5, 4, 0.72);
   backdrop-filter: blur(10px);
   -webkit-backdrop-filter: blur(10px);
-  display: grid;
-  place-items: center;
-  padding: 16px;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding: clamp(20px, 7vh, 72px) 16px 24px;
   overflow-y: auto;
 }
 .bmodal {
@@ -27,6 +28,7 @@
   background: linear-gradient(180deg, var(--bg-2), var(--bg));
   box-shadow: 0 40px 90px -24px var(--shadow), inset 0 1px 0 rgba(246, 220, 155, 0.18);
   display: grid;
+  align-content: start;
   gap: 18px;
 }
 .bmodal__top {
@@ -68,8 +70,30 @@
 
 .bmodal__form { display: grid; gap: 16px; }
 .bmodal__chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.bmodal__fields {
+  min-height: 174px;
+  display: grid;
+  gap: 16px;
+  align-content: start;
+}
+.bmodal__hint {
+  margin: 0;
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 12px 14px;
+  border-radius: 14px;
+  border: 1px solid var(--line);
+  background: var(--surface-2);
+  font-size: 12px;
+  line-height: 1.5;
+}
+.bmodal__hint svg { color: var(--gold); flex: none; margin-top: 2px; }
 .bmodal__row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
-@media (max-width: 600px) { .bmodal__row { grid-template-columns: 1fr; } }
+@media (max-width: 600px) {
+  .bmodal__fields { min-height: auto; }
+  .bmodal__row { grid-template-columns: 1fr; }
+}
 
 .bmodal__foot {
   display: flex;

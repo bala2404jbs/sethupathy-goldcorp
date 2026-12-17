@@ -13,7 +13,7 @@
   --gold-grad: linear-gradient(120deg, #9a7230 0%, #d9b25f 28%, #f6dc9b 50%, #d9b25f 72%, #9a7230 100%);
   --ivory: #f4efe6;
   --serif: 'Instrument Serif', 'Noto Sans Tamil', Georgia, serif;
-  --sans: 'Figtree', 'Noto Sans Tamil', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --sans: 'Inter', 'Noto Sans Tamil', system-ui, -apple-system, 'Segoe UI', sans-serif;
   --mono: 'JetBrains Mono', 'Noto Sans Tamil', ui-monospace, SFMono-Regular, monospace;
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
   --gold-text: var(--gold-grad);
@@ -110,10 +110,15 @@ body::after {
 }
 
 .container { width: 100%; max-width: var(--max); margin: 0 auto; padding: 0 var(--gutter); }
-.section { padding: clamp(44px, 5.5vw, 80px) 0; position: relative; }
-.section-tight { padding: clamp(28px, 3.5vw, 48px) 0; }
+.section { padding: clamp(36px, 4.5vw, 64px) 0; position: relative; }
+.section-tight { padding: clamp(22px, 2.8vw, 38px) 0; }
 /* Adjacent sections share one gap instead of stacking two paddings. */
-:is(.section, .section-tight) + :is(.section, .section-tight) { padding-top: 0; }
+:is(.section, .section-tight) + :is(.section, .section-tight),
+.hgal + :is(.section, .section-tight) { padding-top: 0; }
+:is(.section, .section-tight):has(+ .marquee) { padding-bottom: clamp(22px, 2.8vw, 38px); }
+.marquee + :is(.section, .section-tight) { padding-top: clamp(24px, 3vw, 42px); }
+.phero + .marquee { border-top: 0; }
+main > section:last-of-type:is(.section, .section-tight) { padding-bottom: clamp(28px, 3.5vw, 44px); }
 
 .eyebrow {
   display: inline-flex; align-items: center; gap: 10px;
@@ -288,6 +293,21 @@ select.input option { background: var(--bg-2); }
 
 .sparkles { position: absolute; inset: 0; pointer-events: none; z-index: 3; overflow: hidden; }
 .sparkles__star { position: absolute; color: var(--gold-hi); filter: drop-shadow(0 0 6px rgba(246, 220, 155, 0.65)); }
+
+/* Smooth EN <-> தமிழ் language cross-fade */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 0.36s;
+  animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+}
+main, .nav, .footer {
+  transition: opacity .22s var(--ease);
+}
+:root[data-lang-fade='1'] main,
+:root[data-lang-fade='1'] .nav,
+:root[data-lang-fade='1'] .footer {
+  opacity: 0.35;
+}
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }

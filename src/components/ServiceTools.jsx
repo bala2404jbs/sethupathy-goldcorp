@@ -289,6 +289,7 @@ export function LoanEstimator() {
   const lt = ta.tools.loan
   const liveRates = useRates()
   const rateDirty = useRef(false)
+  const [unit, setUnit] = useState('g')
   const [grams, setGrams] = useState('40')
   const [karat, setKarat] = useState('22K')
   const [rate24, setRate24] = useState(String(liveRates.gold24k))
@@ -298,7 +299,13 @@ export function LoanEstimator() {
     if (!rateDirty.current) setRate24(String(liveRates.gold24k))
   }, [liveRates.gold24k])
 
-  const g = Math.max(0, +grams || 0)
+  const g = Math.max(0, (+grams || 0) * (unit === 'pav' ? 8 : 1))
+  const switchUnit = (next) => {
+    if (next === unit) return
+    const converted = next === 'pav' ? g / 8 : g
+    setGrams(converted ? String(Number(converted.toFixed(3))) : '')
+    setUnit(next)
+  }
   const rt = Math.max(0, +rate24 || 0)
   const k = LOAN_KARATS.find((x) => x.karat === karat) || LOAN_KARATS[0]
   const metalVal = g * k.mult * rt
@@ -306,7 +313,7 @@ export function LoanEstimator() {
   const readyCount = Object.values(checks).filter(Boolean).length
 
   const toggle = (key) => setChecks((prev) => ({ ...prev, [key]: !prev[key] }))
-  const waMsg = `Hi Sethupathy Finance, I'd like to enquire about a gold loan for ~${g}g (${karat}) gold (estimated ~${inr(indicativeLoan)}).`
+  const waMsg = `Hi Sethupathy Finance, I'd like to enquire about a gold loan for ~${g.toFixed(1)}g (${(g / 8).toFixed(2)} pavun, ${karat}) gold (estimated ~${inr(indicativeLoan)}).`
 
   const checklistLabels = isTa
     ? lt.checks
@@ -328,11 +335,34 @@ export function LoanEstimator() {
         </div>
         <div className="tool__fields">
           <div className="field">
-            <label htmlFor="gl-g">{t('Gold jewellery weight', lt.weight)}</label>
-            <div className="numwrap">
-              <input id="gl-g" className="input" type="number" min={1} step={0.5} value={grams} onChange={(e) => setGrams(e.target.value)} />
-              <span>g</span>
+            <div className="field__head">
+              <label htmlFor="gl-g">{unit === 'pav' ? t('Gold jewellery weight (Pavun)', 'நகை எடை (பவுன்)') : t('Gold jewellery weight', lt.weight)}</label>
+              <div className="unit-switch" role="group" aria-label={t('Weight unit', 'எடை அலகு')}>
+                <button type="button" className={unit === 'g' ? 'on' : ''} onClick={() => switchUnit('g')}>
+                  {isTa ? 'கிராம் (g)' : 'Grams'}
+                </button>
+                <button type="button" className={unit === 'pav' ? 'on' : ''} onClick={() => switchUnit('pav')}>
+                  {isTa ? 'பவுன் (8g)' : 'Pavun (8g)'}
+                </button>
+              </div>
             </div>
+            <div className="numwrap">
+              <input
+                id="gl-g"
+                className="input"
+                type="number"
+                min={unit === 'pav' ? 0.125 : 1}
+                step={unit === 'pav' ? 0.25 : 0.5}
+                value={grams}
+                onChange={(e) => setGrams(e.target.value)}
+              />
+              <span>{unit === 'pav' ? 'pav' : 'g'}</span>
+            </div>
+            <small className="hint">
+              {unit === 'pav'
+                ? `= ${g.toFixed(2)} g (${isTa ? '1 பவுன் = 8 கிராம்' : '1 pavun = 8 g'})`
+                : `= ${(g / 8).toFixed(2)} ${isTa ? 'பவுன் (8g)' : 'pavun (8 g)'}`}
+            </small>
           </div>
           <div className="field">
             <label>{t('Estimated purity', lt.purity)}</label>

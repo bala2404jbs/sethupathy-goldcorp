@@ -6,17 +6,16 @@ import useLang from '../hooks/useLang'
 import { Magnetic, ParallaxImage, Reveal, SplitHeading, Stagger, item } from '../components/motion'
 import { DocLinks, Marquee, PageHero, PaymentMethods, Prose, Steps, XrfCompare } from '../components/Sections'
 import { PurityChart, ValueCalculator } from '../components/Tools'
-import { HuidDecoder, RateBar } from '../components/TrustFeatures'
+import { DocumentChecklist, HuidDecoder, RateBar } from '../components/TrustFeatures'
 import XrfScanner from '../components/XrfScanner'
-import Icon, { WhatsAppIcon } from '../components/Icon'
-import { why } from '../data/content'
+import { WhatsAppIcon } from '../components/Icon'
 import './pages.css'
 
 function PriceBand({ metal, paras, code, image }) {
   return (
     <section className="section">
       <div className="container split">
-        <ParallaxImage src={image} alt="" ratio="4 / 3" />
+        <ParallaxImage src={image} alt={`${metal} jewellery and bullion valuation at Sethupathy Goldcorp`} ratio="4 / 3" />
         <div className="priceband">
           <Reveal><span className="eyebrow">{metal} price in Coimbatore</span></Reveal>
           <SplitHeading className="h2" text={`Priced on *global* and local markets.`} />
@@ -35,7 +34,7 @@ function PriceBand({ metal, paras, code, image }) {
   )
 }
 
-function Intro({ paras, image, note }) {
+function Intro({ paras, image, note, alt = 'Precious metals valuation at Sethupathy Goldcorp' }) {
   return (
     <section className="section">
       <div className="container split">
@@ -43,7 +42,7 @@ function Intro({ paras, image, note }) {
           {paras.map((p, i) => <Reveal key={i} delay={i * 0.08}><p className={i === 0 ? 'lead lead--xl' : 'muted'}>{p}</p></Reveal>)}
           {note && <Reveal delay={0.2}><p className="notice"><Info size={18} /> {note}</p></Reveal>}
         </div>
-        <ParallaxImage src={image} alt="" ratio="4 / 3" />
+        <ParallaxImage src={image} alt={alt} ratio="4 / 3" />
       </div>
     </section>
   )
@@ -54,10 +53,10 @@ export function Gold() {
   return (
     <>
       <PageHero eyebrow={t('Sethupathy Gold · Second-hand Gold', `${ta.divisions.gold.name} · பழைய தங்கம்`)} title={t('Buy and sell *gold*, fairly.', ta.pages.goldHeroTitle)} lead={gold.headline + '.'} image="/img/gold-pendant.webp" crumbs={[t('Sethupathy Gold', ta.divisions.gold.name), t('Gold Buying & Selling', ta.services.gold.nav)]} />
-      <Intro paras={gold.intro} image="/img/gold-bangles.webp" />
+      <Intro paras={gold.intro} image="/img/gold-bangles.webp" alt="22K gold bangles ready for XRF valuation" />
       <Steps steps={gold.steps} title="Procedure to *sell* gold." eyebrow="Three simple steps" />
       <section className="section" id="calculator">
-        <div className="container" style={{ display: 'grid', gap: 22 }}>
+        <div className="container" style={{ display: 'grid', gap: 16 }}>
           <div className="sec-head" style={{ marginBottom: 0 }}>
             <Reveal><span className="eyebrow">Value calculator</span></Reveal>
             <SplitHeading className="h2" text="Know your *number*." />
@@ -81,7 +80,6 @@ export function Gold() {
           <Reveal><HuidDecoder /></Reveal>
         </div>
       </section>
-      <PriceBand metal="Gold" paras={gold.priceText} code={gold.whatsappCode} image="/img/gold-bars.webp" />
       <Marquee items={['Yellow gold', 'White gold', 'Rose gold', 'Coins', 'Bullion', 'Broken pieces', 'Scrap gold']} speed={45} />
       <Prose eyebrow="Instant cash for gold" title="Fair, *transparent* and honest." paras={gold.instantCash} />
       <section className="section-tight">
@@ -96,20 +94,9 @@ export function Gold() {
           </div>
         </div>
       </section>
-      <Prose eyebrow="Only sell to a trusted dealer" title="Sell to *Sethupathy* Goldcorp." paras={gold.trusted} flip />
       <section className="section-tight">
         <div className="container">
-          <div className="sec-head">
-            <Reveal><span className="eyebrow">Why choose us</span></Reveal>
-          </div>
-          <Stagger className="grid grid-3">
-            {why.map((w) => (
-              <motion.div key={w.text} variants={item} className="card why">
-                <span className="icon-badge"><Icon name={w.icon} /></span>
-                <h3 className="display">{w.text}</h3>
-              </motion.div>
-            ))}
-          </Stagger>
+          <Reveal><DocumentChecklist defaultScenario="walkin" /></Reveal>
         </div>
       </section>
       <PaymentMethods />
@@ -126,6 +113,11 @@ export function Silver() {
       <Intro paras={silver.intro} image="/img/silver-chain.webp" note={silver.note} />
       <Steps steps={silver.steps} title="Procedure to *sell* silver." eyebrow="Three simple steps" />
       <PriceBand metal="Silver" paras={silver.priceText} code={silver.whatsappCode} image="/img/silver-ring.webp" />
+      <section className="section-tight">
+        <div className="container">
+          <Reveal><DocumentChecklist defaultScenario="walkin" /></Reveal>
+        </div>
+      </section>
       <PaymentMethods />
       <DocLinks />
     </>
@@ -175,6 +167,11 @@ export function Diamond() {
             <SplitHeading className="h2" text="Valued *separately*." />
           </div>
           <PurityChart initialSpecimen="diamond" />
+        </div>
+      </section>
+      <section className="section-tight">
+        <div className="container">
+          <Reveal><DocumentChecklist defaultScenario="walkin" /></Reveal>
         </div>
       </section>
       <PaymentMethods />

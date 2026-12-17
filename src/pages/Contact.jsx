@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { motion } from 'framer-motion'
-import { ArrowUpRight, Check, Clock, Copy, Mail, MapPin, Phone, Send, ShieldCheck } from 'lucide-react'
+import { ArrowUpRight, Check, Clock, Mail, MapPin, Phone, Send, ShieldCheck } from 'lucide-react'
 import { WhatsAppIcon } from '../components/Icon'
 import { BookVisitButton, StoreStatusPill } from '../components/BookingModal'
 import { company } from '../data/content'
@@ -24,17 +24,9 @@ export default function Contact() {
   const [topic, setTopic] = useState('sell')
   const [f, setF] = useState({ name: '', email: '', phone: '', message: '' })
   const [sent, setSent] = useState(false)
-  const [copied, setCopied] = useState('')
   const set = (k) => (e) => setF({ ...f, [k]: e.target.value })
   const activeTopic = TOPICS.find((tp) => tp.id === topic)?.en || 'General'
   const body = `Topic: ${activeTopic}\nName: ${f.name}\nEmail: ${f.email}\nPhone: ${f.phone}\n\n${f.message}`
-
-  const copyText = (val, key) => {
-    navigator.clipboard?.writeText(val).then(() => {
-      setCopied(key)
-      setTimeout(() => setCopied(''), 1800)
-    }).catch(() => {})
-  }
 
   const submit = (e) => {
     e.preventDefault()
@@ -53,32 +45,14 @@ export default function Contact() {
                 <span className="icon-badge"><MapPin /></span>
                 <span className="eyebrow">{t('Address', ta.chrome.addressTitle)}</span>
                 <p>{company.addressLines.map((l, i) => <span key={l}>{i > 0 && <br />}{l}</span>)}</p>
-                <span className="ccard__tag mono">{isTa ? 'வரைபடத்தில் திறக்க' : 'Open in Google Maps'}</span>
                 <ArrowUpRight className="ccard__arrow" />
               </motion.a>
               <motion.div variants={item} className="card ccard">
                 <span className="icon-badge"><Phone /></span>
-                <span className="eyebrow">{t('Phone', ta.chrome.phoneTitle)}</span>
+                <span className="eyebrow">{t('Phone & Email', `${ta.chrome.phoneTitle} · ${ta.chrome.emailTitle}`)}</span>
                 <p className="ccard__phones">{company.phones.map((p) => <a key={p.raw} href={`tel:${p.raw}`}>{p.display} <small>{p.label}</small></a>)}</p>
-                <button type="button" className="ccard__copy mono" onClick={() => copyText(company.phone, 'phone')}>
-                  {copied === 'phone' ? <><Check size={12} /> {t('Copied', pt.copied)}</> : <><Copy size={12} /> {t('Copy mobile', pt.copyPhone)}</>}
-                </button>
+                <p className="ccard__mail"><Mail size={14} /> <a href={`mailto:${company.email}`}>{company.email}</a></p>
               </motion.div>
-              <motion.div variants={item} className="card ccard">
-                <span className="icon-badge"><Mail /></span>
-                <span className="eyebrow">{t('Email', ta.chrome.emailTitle)}</span>
-                <p><a href={`mailto:${company.email}`}>{company.email}</a></p>
-                <button type="button" className="ccard__copy mono" onClick={() => copyText(company.email, 'email')}>
-                  {copied === 'email' ? <><Check size={12} /> {t('Copied', pt.copied)}</> : <><Copy size={12} /> {t('Copy email', pt.copyEmail)}</>}
-                </button>
-              </motion.div>
-              <motion.a variants={item} href={`https://wa.me/${company.whatsapp}?text=GOLD`} target="_blank" rel="noreferrer" className="card ccard ccard--gold sheen">
-                <span className="icon-badge"><WhatsAppIcon /></span>
-                <span className="eyebrow">WhatsApp</span>
-                <p>{isTa ? 'இன்றைய விலைக்கு “GOLD” அல்லது “SILV” என அனுப்பவும்.' : 'Send “GOLD” or “SILV” for today’s buying price.'}</p>
-                <span className="ccard__tag ccard__tag--gold mono">{isTa ? 'இப்போது உரையாடவும்' : 'Chat on WhatsApp'}</span>
-                <ArrowUpRight className="ccard__arrow" />
-              </motion.a>
             </Stagger>
 
             <Reveal className="card contact__hours">

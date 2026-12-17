@@ -10,8 +10,9 @@ import { FaqList, PageHero } from '../components/Sections'
 import './pages.css'
 
 export default function Faq() {
-  const { t } = useLang()
+  const { isTa, t } = useLang()
   const { hash } = useLocation()
+  const faqData = isTa ? ta.faq : faq
   const [tab, setTab] = useState(() => faq.find((f) => '#' + f.id === hash)?.id || faq[0].id)
   const [q, setQ] = useState('')
   useEffect(() => {
@@ -22,24 +23,24 @@ export default function Faq() {
   const results = useMemo(() => {
     const term = q.trim().toLowerCase()
     if (!term) return null
-    return faq.flatMap((g) => g.items.filter(([a, b]) => (a + ' ' + b).toLowerCase().includes(term)))
-  }, [q])
-  const current = faq.find((f) => f.id === tab)
+    return faqData.flatMap((g) => g.items.filter(([a, b]) => (a + ' ' + b).toLowerCase().includes(term)))
+  }, [q, faqData])
+  const current = faqData.find((f) => f.id === tab) || faqData[0]
 
   return (
     <>
-      <PageHero eyebrow={t('Frequently asked questions', ta.nav.faq)} title={t('Questions, *answered*.', ta.pages.faqHeroTitle)} lead="Everything about selling, buying, gold release, buyback and investing with Sethupathy Goldcorp." image="/img/faq-jhumkas.webp" crumbs={[t('FAQ', ta.nav.faq)]} />
+      <PageHero eyebrow={t('Frequently asked questions', ta.nav.faq)} title={t('Questions, *answered*.', ta.pages.faqHeroTitle)} lead={t('Everything about selling, buying, gold release, buyback and investing with Sethupathy Goldcorp.', ta.faqPage.lead)} image="/img/faq-jhumkas.webp" crumbs={[t('FAQ', ta.nav.faq)]} />
       <section className="section-tight">
         <div className="container faqpage">
           <div className="faqpage__bar">
             <div className="faqsearch">
               <Search size={18} />
               <input className="input" placeholder={t('Search questions…', ta.pages.faqSearch)} value={q} onChange={(e) => setQ(e.target.value)} aria-label="Search FAQs" />
-              {q && <button onClick={() => setQ('')} aria-label="Clear search"><X size={16} /></button>}
+              {q && <button onClick={() => setQ('')} aria-label={t('Clear search', ta.faqPage.clear)}><X size={16} /></button>}
             </div>
             {!results && (
               <div className="tabs" role="tablist">
-                {faq.map((f) => (
+                {faqData.map((f) => (
                   <button key={f.id} role="tab" aria-selected={tab === f.id} className={tab === f.id ? 'on' : ''} onClick={() => setTab(f.id)}>
                     {tab === f.id && <motion.span layoutId="faq-tab" className="tabs__bg" transition={{ duration: 0.5, ease }} />}
                     <span>{f.label}</span>
@@ -50,9 +51,9 @@ export default function Faq() {
             )}
           </div>
           <AnimatePresence mode="wait">
-            <motion.div key={results ? 'r' + q : tab} initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -12 }} transition={{ duration: 0.45, ease }}>
+            <motion.div key={`${isTa ? 'ta' : 'en'}-${results ? 'r' + q : tab}`} initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -12 }} transition={{ duration: 0.45, ease }}>
               {results ? (
-                results.length ? <FaqList items={results} /> : <p className="muted empty">No questions match “{q}”. Try another word, or call us.</p>
+                results.length ? <FaqList items={results} /> : <p className="muted empty">{isTa ? ta.faqPage.noResults : `No questions match “${q}”. Try another word, or call us.`}</p>
               ) : (
                 <FaqList items={current.items} />
               )}

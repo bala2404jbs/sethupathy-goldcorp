@@ -7,7 +7,7 @@ import { ta } from '../data/ta'
 import useLang from '../hooks/useLang'
 import Icon from '../components/Icon'
 import { Magnetic, Reveal, SplitHeading, Stagger, Tilt, ease, item } from '../components/motion'
-import { ContactStrip, DivisionCards, FaqList, Marquee, StatsStrip, Steps, XrfCompare } from '../components/Sections'
+import { DivisionCards, FaqList, Marquee, StatsStrip, Steps, XrfCompare } from '../components/Sections'
 import { BookVisitButton, StoreStatusPill } from '../components/BookingModal'
 import { RateBar, TrustBand } from '../components/TrustFeatures'
 import GoldShader from '../components/GoldShader'
@@ -260,7 +260,7 @@ export default function Home() {
       <section className="section" id="divisions">
         <div className="container">
           <div className="sec-head sec-head--row">
-            <div style={{ display: 'grid', gap: 20 }}>
+            <div style={{ display: 'grid', gap: 12 }}>
               <Reveal><span className="eyebrow">{t('Our divisions', ht.divsEyebrow)}</span></Reveal>
               <SplitHeading className="h2" text={t('Three divisions. *One* trusted name.', ht.divsTitle)} />
             </div>
@@ -290,7 +290,7 @@ export default function Home() {
       </section>
 
       <section className="section" id="calculator">
-        <div className="container" style={{ display: 'grid', gap: 22 }}>
+        <div className="container" style={{ display: 'grid', gap: 16 }}>
           <div className="sec-head" style={{ marginBottom: 0 }}>
             <Reveal><span className="eyebrow">{t('Gold value calculator', ht.calcEyebrow)}</span></Reveal>
             <SplitHeading className="h2" text={t('See the maths *before* you visit.', ht.calcTitle)} />
@@ -334,10 +334,9 @@ export default function Home() {
             <SplitHeading className="h2" text={t('Before you *sell*.', ht.faqTitle)} />
             <Reveal delay={0.2}><Link to="/faq" className="btn btn-ghost">{t('All FAQs', ht.allFaqs)} <ArrowUpRight /></Link></Reveal>
           </div>
-          <FaqList items={faq[0].items.slice(0, 6)} />
+          <FaqList items={(isTa ? ta.faq : faq)[0].items.slice(0, 6)} />
         </div>
       </section>
-      <ContactStrip title={t('Visit us in *Gandhipuram*.', ht.contactTitle)} />
     </>
   )
 }

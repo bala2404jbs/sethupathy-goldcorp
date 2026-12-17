@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
 import { Link, NavLink, useLocation } from 'react-router-dom'
 import { AnimatePresence, motion, useMotionValueEvent, useScroll } from 'framer-motion'
-import { ArrowUpRight, CalendarClock, ChevronDown, Phone, Menu, X } from 'lucide-react'
+import { ArrowUpRight, CalendarClock, Menu, X } from 'lucide-react'
 import { company, divisionOf, divisions, servicesOf } from '../data/content'
 import { ta } from '../data/ta'
 import useLang from '../hooks/useLang'
@@ -53,7 +53,6 @@ export default function Nav() {
     window.__lenis?.[open ? 'stop' : 'start']()
   }, [open])
 
-  const openDiv = divisions.find((d) => d.id === mega)
   let n = 0
   const num = () => String(++n).padStart(2, '0')
   const drawerItem = (to, label, i) => (
@@ -86,17 +85,58 @@ export default function Nav() {
             <PlainLink to="/" label={t('Home', ta.nav.home)} onEnter={() => setMega(null)} />
             {divisions.map((d) => {
               const active = currentDivision === d.id
+              const isOpen = mega === d.id
               return (
-                <button
+                <div
                   key={d.id}
-                  className={`nav__link ${mega === d.id ? 'is-open' : ''} ${active ? 'active' : ''}`}
+                  className="nav__drop"
                   onMouseEnter={() => setMega(d.id)}
-                  onClick={() => setMega((m) => (m === d.id ? null : d.id))}
-                  aria-expanded={mega === d.id}
+                  onMouseLeave={() => setMega(null)}
                 >
-                  {active && <Pill />}
-                  <span className="nav__label">{isTa ? ta.nav[d.id] : short[d.id]} <ChevronDown size={14} /></span>
-                </button>
+                  <button
+                    className={`nav__link ${isOpen ? 'is-open' : ''} ${active ? 'active' : ''}`}
+                    onClick={() => setMega((m) => (m === d.id ? null : d.id))}
+                    aria-expanded={isOpen}
+                  >
+                    {active && <Pill />}
+                    <span className="nav__label">{isTa ? ta.nav[d.id] : short[d.id]}</span>
+                  </button>
+                  <AnimatePresence>
+                    {isOpen && (
+                      <motion.div
+                        className="vmenu-wrap"
+                        initial={{ opacity: 0, y: 8, scale: 0.98 }}
+                        animate={{ opacity: 1, y: 0, scale: 1 }}
+                        exit={{ opacity: 0, y: 6, scale: 0.98 }}
+                        transition={{ duration: 0.22, ease }}
+                      >
+                        <div className="vmenu">
+                          <div className="vmenu__list">
+                            {servicesOf(d.id).map((s) => {
+                              const current = loc.pathname === s.path
+                              return (
+                                <Link
+                                  key={s.slug}
+                                  to={s.path}
+                                  className={`vmenu__item ${current ? 'is-active' : ''}`}
+                                  onClick={() => setMega(null)}
+                                >
+                                  <span className="vmenu__icon"><Icon name={s.icon} size={15} /></span>
+                                  <span className="vmenu__text">{isTa ? ta.services[s.slug].nav : s.nav}</span>
+                                  <ArrowUpRight className="vmenu__arrow" size={14} />
+                                </Link>
+                              )
+                            })}
+                          </div>
+                          <Link to={d.path} className="vmenu__foot" onClick={() => setMega(null)}>
+                            <span className="mono">{isTa ? ta.divisions[d.id].name : d.name}</span>
+                            <ArrowUpRight size={14} />
+                          </Link>
+                        </div>
+                      </motion.div>
+                    )}
+                  </AnimatePresence>
+                </div>
               )
             })}
             <PlainLink to="/about" label={t('About', ta.nav.about)} onEnter={() => setMega(null)} />
@@ -110,58 +150,11 @@ export default function Nav() {
             <button type="button" className="nav__book" onClick={() => openBooking()}>
               <CalendarClock size={15} /> <span>{t('Book visit', ta.nav.book)}</span>
             </button>
-            <a href={`tel:${company.phoneRaw}`} className="nav__phone">
-              <Phone size={15} /> <span>{company.phone}</span>
-            </a>
             <button className="nav__burger" onClick={() => setOpen((o) => !o)} aria-label={open ? 'Close menu' : 'Open menu'}>
               {open ? <X size={22} /> : <Menu size={22} />}
             </button>
           </div>
         </div>
-
-        <AnimatePresence>
-          {openDiv && (
-            <motion.div
-              className="mega"
-              initial={{ opacity: 0, y: -12, clipPath: 'inset(0 0 100% 0)' }}
-              animate={{ opacity: 1, y: 0, clipPath: 'inset(0 0 0% 0)' }}
-              exit={{ opacity: 0, y: -8, clipPath: 'inset(0 0 100% 0)' }}
-              transition={{ duration: 0.5, ease }}
-            >
-              <AnimatePresence mode="wait">
-                <motion.div
-                  key={openDiv.id}
-                  className="container mega__grid"
-                  initial={{ opacity: 0, x: 16 }}
-                  animate={{ opacity: 1, x: 0 }}
-                  exit={{ opacity: 0, x: -16 }}
-                  transition={{ duration: 0.3, ease }}
-                >
-                  <div className="mega__intro">
-                    <span className="eyebrow">{isTa ? ta.divisions[openDiv.id].tagline : openDiv.tagline}</span>
-                    <p className="display mega__title">{isTa ? ta.divisions[openDiv.id].name : openDiv.name.replace('Sethupathy ', 'Sethupathy\u00a0')}</p>
-                    <p className="muted mega__desc">{isTa ? ta.divisions[openDiv.id].short : openDiv.short}</p>
-                    <Link to={openDiv.path} className="btn btn-ghost">{t(`Explore ${short[openDiv.id]}`, ta.nav.explore)} <ArrowUpRight /></Link>
-                  </div>
-                  <div className="mega__items">
-                    {servicesOf(openDiv.id).map((s, i) => (
-                      <motion.div key={s.slug} initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.06 + i * 0.04, duration: 0.5, ease }}>
-                        <Link to={s.path} className="mega__item">
-                          <span className="icon-badge"><Icon name={s.icon} /></span>
-                          <span>
-                            <strong>{isTa ? ta.services[s.slug].title : s.title}</strong>
-                            <small>{isTa ? ta.services[s.slug].short : s.short}</small>
-                          </span>
-                          <ArrowUpRight className="mega__arrow" size={18} />
-                        </Link>
-                      </motion.div>
-                    ))}
-                  </div>
-                </motion.div>
-              </AnimatePresence>
-            </motion.div>
-          )}
-        </AnimatePresence>
       </motion.header>
 
       <AnimatePresence>

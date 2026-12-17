@@ -4,7 +4,7 @@ import { ta } from '../data/ta'
 import useLang from '../hooks/useLang'
 import Icon from '../components/Icon'
 import { ParallaxImage, Reveal, SplitHeading, Stagger, item } from '../components/motion'
-import { ContactStrip, DivisionCards, Marquee, PageHero, StatsStrip } from '../components/Sections'
+import { DivisionCards, Marquee, PageHero, StatsStrip } from '../components/Sections'
 import { PurityChart } from '../components/Tools'
 import './pages.css'
 
@@ -58,8 +58,6 @@ export default function About() {
           <DivisionCards />
         </div>
       </section>
-
-      <ContactStrip title="We look forward to your *visit*." />
     </>
   )
 }

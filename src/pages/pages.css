@@ -60,23 +60,21 @@
 .tabs button small { font-size: 10px; opacity: 0.7; }
 .tabs button.on { color: var(--on-gold); border-color: transparent; }
 .tabs .tabs__bg { position: absolute; z-index: 0; inset: 0; border-radius: inherit; background: var(--gold-grad); }
-.empty { padding: 40px 0; }
+.empty { padding: 24px 0; }
 
 .contact { display: grid; grid-template-columns: 1fr 1.15fr; gap: 24px; align-items: stretch; }
 @media (max-width: 960px) { .contact { grid-template-columns: 1fr; } }
-.contact__side { display: grid; gap: 16px; align-content: space-between; }
+.contact__side { display: grid; grid-template-rows: auto 1fr; gap: 16px; }
 .contact__cards { display: grid; grid-template-columns: 1fr 1fr; grid-auto-rows: 1fr; gap: 16px; }
 @media (max-width: 560px) { .contact__cards { grid-template-columns: 1fr; grid-auto-rows: auto; } }
 .ccard { display: grid; gap: 10px; align-content: start; }
 .ccard p { margin: 0; color: var(--ink); font-size: 14px; line-height: 1.5; }
-.ccard__tag { margin-top: auto; padding-top: 6px; font-size: 10px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink-3); }
-.ccard__tag--gold { color: var(--gold-hi); }
 .ccard__arrow { position: absolute; top: 24px; right: 24px; color: var(--gold); transition: transform .5s var(--ease); }
 .ccard:hover .ccard__arrow { transform: rotate(45deg); }
-.ccard--gold { background: linear-gradient(135deg, rgba(217,178,95,0.18), rgba(217,178,95,0.02)); border-color: var(--glass-border); }
 .contact__hours {
   display: grid;
   gap: 12px;
+  align-content: center;
   padding: clamp(18px, 2.2vw, 24px);
   background: radial-gradient(85% 120% at 100% 0%, rgba(217,178,95,0.12), transparent 55%), linear-gradient(180deg, var(--surface), var(--surface-2));
   border-color: var(--glass-border);
@@ -147,19 +145,13 @@
 .gold-link { color: var(--gold); }
 
 .ccard__phones { display: grid; gap: 4px; }
-.ccard__phones a:hover { color: var(--gold-hi); }
+.ccard__phones a:hover, .ccard__mail a:hover { color: var(--gold-hi); }
 .ccard__phones small { color: var(--ink-3); font-size: 10px; margin-left: 4px; }
-.ccard__copy {
-  justify-self: start;
+.ccard__mail {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
-  padding: 5px 10px;
-  border-radius: 999px;
-  border: 1px solid var(--line);
-  font-size: 10px;
-  color: var(--ink-2);
-  background: var(--surface-2);
-  transition: border-color .25s, color .25s;
+  gap: 8px;
+  padding-top: 10px;
+  border-top: 1px solid var(--line);
 }
-.ccard__copy:hover { border-color: var(--gold); color: var(--gold-hi); }
+.ccard__mail svg { color: var(--gold); flex: none; }

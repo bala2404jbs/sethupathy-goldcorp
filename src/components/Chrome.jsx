@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import { AnimatePresence, motion, useScroll, useSpring } from 'framer-motion'
-import { ArrowUp, CalendarClock, Moon, Phone, Sun } from 'lucide-react'
+import { ArrowUp, CalendarClock, Globe, Moon, Phone, Sun } from 'lucide-react'
 import { WhatsAppIcon } from './Icon'
 import useTheme from '../hooks/useTheme'
 import useLang from '../hooks/useLang'
@@ -169,11 +169,29 @@ export function MobileBar() {
 
 export function LangToggle({ className = '' }) {
   const { lang, setLang } = useLang()
+  const isTa = lang === 'ta'
+  const next = isTa ? 'en' : 'ta'
   return (
-    <div className={`lang-toggle ${className}`} role="group" aria-label="Language switcher">
-      <button type="button" className={lang === 'en' ? 'on' : ''} onClick={() => setLang('en')}>EN</button>
-      <button type="button" className={lang === 'ta' ? 'on' : ''} onClick={() => setLang('ta')}>தமிழ்</button>
-    </div>
+    <button
+      type="button"
+      className={`lang-toggle ${className}`}
+      onClick={() => setLang(next)}
+      aria-label={isTa ? 'Switch language to English' : 'மொழியை தமிழுக்கு மாற்றவும்'}
+      title={isTa ? 'Switch to English' : 'தமிழில் பார்க்க'}
+    >
+      <Globe size={15} />
+      <AnimatePresence mode="wait" initial={false}>
+        <motion.span
+          key={lang}
+          initial={{ y: 6, opacity: 0 }}
+          animate={{ y: 0, opacity: 1 }}
+          exit={{ y: -6, opacity: 0 }}
+          transition={{ duration: 0.2, ease }}
+        >
+          {isTa ? 'EN' : 'தமிழ்'}
+        </motion.span>
+      </AnimatePresence>
+    </button>
   )
 }
 

@@ -1,5 +1,9 @@
 import { useEffect } from 'react'
 import { useLocation } from 'react-router-dom'
+import { faq } from '../data/content'
+
+const SITE = 'https://sethupathy.com'
+const FAQ_SCRIPT_ID = 'sg-faq-schema'
 
 const META = {
   '/': {
@@ -77,20 +81,59 @@ function setMeta(selector, attr, val) {
   if (el) el.setAttribute(attr, val)
 }
 
-/** Keeps document title, description, OG tags and canonical URL synchronized with the active route. */
+function ensureMeta(selector, createAttr, createKey, attr, val) {
+  let el = document.querySelector(selector)
+  if (!el) {
+    el = document.createElement('meta')
+    el.setAttribute(createAttr, createKey)
+    document.head.appendChild(el)
+  }
+  el.setAttribute(attr, val)
+}
+
+/** Keeps document title, description, OG/Twitter tags, canonical URL, robots and FAQPage JSON-LD synced with the active route. */
 export default function RouteMeta() {
   const { pathname } = useLocation()
 
   useEffect(() => {
-    const entry = META[pathname] || {
-      title: 'Sethupathy Goldcorp · Gold, Finance & Jewellers',
+    const known = META[pathname]
+    const entry = known || {
+      title: 'Page Not Found · Sethupathy Goldcorp',
       desc: META['/'].desc,
     }
+    const url = SITE + (pathname === '/' ? '/' : pathname)
+
     document.title = entry.title
     setMeta('meta[name="description"]', 'content', entry.desc)
     setMeta('meta[property="og:title"]', 'content', entry.title)
     setMeta('meta[property="og:description"]', 'content', entry.desc)
-    setMeta('link[rel="canonical"]', 'href', window.location.origin + pathname)
+    ensureMeta('meta[property="og:url"]', 'property', 'og:url', 'content', url)
+    ensureMeta('meta[name="twitter:title"]', 'name', 'twitter:title', 'content', entry.title)
+    ensureMeta('meta[name="twitter:description"]', 'name', 'twitter:description', 'content', entry.desc)
+    ensureMeta('meta[name="robots"]', 'name', 'robots', 'content', known ? 'index, follow' : 'noindex, nofollow')
+    setMeta('link[rel="canonical"]', 'href', url)
+
+    const existingFaq = document.getElementById(FAQ_SCRIPT_ID)
+    if (pathname === '/faq') {
+      const schema = {
+        '@context': 'https://schema.org',
+        '@type': 'FAQPage',
+        mainEntity: faq.flatMap((group) =>
+          group.items.map(([q, a]) => ({
+            '@type': 'Question',
+            name: q,
+            acceptedAnswer: { '@type': 'Answer', text: a },
+          })),
+        ),
+      }
+      const script = existingFaq || document.createElement('script')
+      script.id = FAQ_SCRIPT_ID
+      script.type = 'application/ld+json'
+      script.textContent = JSON.stringify(schema)
+      if (!existingFaq) document.head.appendChild(script)
+    } else if (existingFaq) {
+      existingFaq.remove()
+    }
   }, [pathname])
 
   return null

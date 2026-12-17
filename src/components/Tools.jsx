@@ -34,10 +34,13 @@ function ChartTip({ active, payload, label, fmt = inr }) {
   )
 }
 
-function Num({ label, value, onChange, suffix, step = 1, min = 0, hint }) {
+function Num({ label, labelAction, value, onChange, suffix, step = 1, min = 0, hint }) {
   return (
     <div className="field">
-      <label>{label}</label>
+      <div className="field__head">
+        <label>{label}</label>
+        {labelAction}
+      </div>
       <div className="numwrap">
         <input className="input" type="number" inputMode="decimal" min={min} step={step} value={value} onChange={(e) => onChange(e.target.value)} />
         {suffix && <span>{suffix}</span>}
@@ -58,19 +61,20 @@ function useChart() {
 }
 
 const PRESETS = [
-  { label: '8g Sovereign', weight: '8', stones: '0', karat: '22K' },
-  { label: '24g Necklace', weight: '24', stones: '1.5', karat: '22K' },
-  { label: '50g Bridal', weight: '50', stones: '3', karat: '22K' },
-  { label: '10g 24K Coin', weight: '10', stones: '0', karat: '24K' },
+  { label: '1 Pavun (8g)', taLabel: '1 பவுன் (8g)', weight: 8, stones: 0, karat: '22K' },
+  { label: '3 Pavun (24g)', taLabel: '3 பவுன் (24g)', weight: 24, stones: 1.5, karat: '22K' },
+  { label: '50g Bridal', taLabel: '50g திருமண நகை', weight: 50, stones: 3, karat: '22K' },
+  { label: '10g 24K Coin', taLabel: '10g 24K நாணயம்', weight: 10, stones: 0, karat: '24K' },
 ]
 
-/** Implements the FAQ formula: weight × purity × buying rate = value; value − charges = net value. */
+/** Implements the FAQ formula: weight × purity × buying rate = value; value − charges = net value, with Grams/Pavun toggle. */
 export function ValueCalculator() {
-  const { t } = useLang()
+  const { isTa, t } = useLang()
   const vt = ta.tools.val
   const liveRates = useRates()
   const rateDirty = useRef(false)
   const { c, axis } = useChart()
+  const [unit, setUnit] = useState('g')
   const [weight, setWeight] = useState('20')
   const [stones, setStones] = useState('1.5')
   const [karat, setKarat] = useState('22K')
@@ -82,10 +86,18 @@ export function ValueCalculator() {
     if (!rateDirty.current) setRate(String(liveRates.gold24k))
   }, [liveRates.gold24k])
 
+  const grossG = Math.max(0, (+weight || 0) * (unit === 'pav' ? 8 : 1))
+
+  const switchUnit = (next) => {
+    if (next === unit) return
+    const converted = next === 'pav' ? grossG / 8 : grossG
+    setWeight(converted ? String(Number(converted.toFixed(3))) : '')
+    setUnit(next)
+  }
+
   const r = useMemo(() => {
-    const w = Math.max(0, +weight || 0)
-    const s = Math.min(w, Math.max(0, +stones || 0))
-    const net = w - s
+    const s = Math.min(grossG, Math.max(0, +stones || 0))
+    const net = grossG - s
     const p = purities.find((x) => x.karat === karat).purity / 100
     const rt = Math.max(0, +rate || 0)
     const value = net * p * rt
@@ -100,9 +112,10 @@ export function ValueCalculator() {
         { name: t('Non-gold weight', vt.stones), value: s * p * rt },
       ],
     }
-  }, [weight, stones, karat, rate, charges, t, vt])
+  }, [grossG, stones, karat, rate, charges, t, vt])
 
-  const waEstimate = `Hi Sethupathy Goldcorp, I estimated ${r.net.toFixed(1)}g (${karat}) gold on your website (~${inr(r.payout)}). Could you share today's live buying rate?`
+  const pavEq = (grossG / 8).toFixed(2)
+  const waEstimate = `Hi Sethupathy Goldcorp, I estimated ${r.net.toFixed(1)}g (${(r.net / 8).toFixed(2)} pavun, ${karat}) gold on your website (~${inr(r.payout)}). Could you share today's live buying rate?`
 
   return (
     <div className="tool">
@@ -119,15 +132,39 @@ export function ValueCalculator() {
             <button
               key={p.label}
               type="button"
-              className={`preset-chip ${weight === p.weight && karat === p.karat ? 'on' : ''}`}
-              onClick={() => { setWeight(p.weight); setStones(p.stones); setKarat(p.karat); setPulse((n) => n + 1) }}
+              className={`preset-chip ${Math.abs(grossG - p.weight) < 0.05 && karat === p.karat ? 'on' : ''}`}
+              onClick={() => {
+                setWeight(unit === 'pav' ? String(Number((p.weight / 8).toFixed(3))) : String(p.weight))
+                setStones(String(p.stones))
+                setKarat(p.karat)
+                setPulse((n) => n + 1)
+              }}
             >
-              {p.label}
+              {isTa ? p.taLabel : p.label}
             </button>
           ))}
         </div>
         <div className="tool__fields">
-          <Num label={t('Gross weight', vt.gross)} value={weight} onChange={setWeight} suffix="g" step={0.1} />
+          <Num
+            label={unit === 'pav' ? t('Gross weight (Pavun)', 'மொத்த எடை (பவுன்)') : t('Gross weight', vt.gross)}
+            labelAction={(
+              <div className="unit-switch" role="group" aria-label={t('Weight unit', 'எடை அலகு')}>
+                <button type="button" className={unit === 'g' ? 'on' : ''} onClick={() => switchUnit('g')}>
+                  {isTa ? 'கிராம் (g)' : 'Grams'}
+                </button>
+                <button type="button" className={unit === 'pav' ? 'on' : ''} onClick={() => switchUnit('pav')}>
+                  {isTa ? 'பவுன் (8g)' : 'Pavun (8g)'}
+                </button>
+              </div>
+            )}
+            value={weight}
+            onChange={setWeight}
+            suffix={unit === 'pav' ? 'pav' : 'g'}
+            step={unit === 'pav' ? 0.25 : 0.1}
+            hint={unit === 'pav'
+              ? `= ${grossG.toFixed(2)} g (${isTa ? '1 பவுன் = 8 கிராம்' : '1 pavun = 8 g'})`
+              : `= ${pavEq} ${isTa ? 'பவுன் (8g)' : 'pavun (8 g)'}`}
+          />
           <Num label={t('Stones, beads, wax', vt.stones)} value={stones} onChange={setStones} suffix="g" step={0.1} />
           <div className="field">
             <label>{t('Purity', vt.purity)}</label>

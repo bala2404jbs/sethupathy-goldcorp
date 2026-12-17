@@ -7,7 +7,7 @@ import { ta } from '../data/ta'
 import useLang from '../hooks/useLang'
 import Icon from '../components/Icon'
 import { ParallaxImage, Reveal, SplitHeading, Stagger, item } from '../components/motion'
-import { ContactStrip, FaqList, PageHero, ServiceGrid, Steps } from '../components/Sections'
+import { FaqList, PageHero, ServiceGrid, Steps } from '../components/Sections'
 import { HuidDecoder } from '../components/TrustFeatures'
 import ShowroomCatalog from '../components/ShowroomCatalog'
 import './pages.css'
@@ -24,13 +24,21 @@ const toolBySlug = {
 }
 
 /** Shared layout for Gold Loan, Jewellery Showroom, Monthly Chits and Digi Gold. */
+const introAltImg = {
+  loan: '/img/xrf-weighing.webp',
+  jewellery: '/img/showroom-lounge.webp',
+  chits: '/img/kasu-mala.webp',
+  digigold: '/img/lakshmi-coins.webp',
+}
+
 export default function ServicePage({ slug }) {
   const { isTa, t } = useLang()
   const c = servicePages[slug]
   const tc = ta.servicePages[slug]
   const svc = services.find((s) => s.slug === slug)
   const div = divisions.find((d) => d.id === svc.division)
-  const faqItems = c.faqGroup ? faq.find((f) => f.id === c.faqGroup).items : slug === 'jewellery' ? faq.find((f) => f.id === 'buying').items : null
+  const faqData = isTa ? ta.faq : faq
+  const faqItems = c.faqGroup ? faqData.find((f) => f.id === c.faqGroup).items : slug === 'jewellery' ? faqData.find((f) => f.id === 'buying').items : null
 
   return (
     <>
@@ -50,7 +58,7 @@ export default function ServicePage({ slug }) {
               <Reveal delay={0.2}><p className="notice"><Info size={18} /> Have a gold loan elsewhere? <Link className="gold-link" to="/gold-loan-takeover">See Gold Loan Takeover</Link>.</p></Reveal>
             )}
           </div>
-          <ParallaxImage src={c.image} alt="" ratio="4 / 3" />
+          <ParallaxImage src={introAltImg[slug] || c.image} alt={svc.title} ratio="4 / 3" />
         </div>
       </section>
 
@@ -109,9 +117,9 @@ export default function ServicePage({ slug }) {
         <section className="section">
           <div className="container split">
             <div className="steps__sticky">
-              <Reveal><span className="eyebrow">Questions, answered</span></Reveal>
-              <SplitHeading className="h2" text="Good to *know*." />
-              <Reveal delay={0.2}><Link to="/faq" className="btn btn-ghost">All FAQs <ArrowUpRight /></Link></Reveal>
+              <Reveal><span className="eyebrow">{t('Questions, answered', ta.home.faqEyebrow)}</span></Reveal>
+              <SplitHeading className="h2" text={t('Good to *know*.', 'தெரிந்து *கொள்ள வேண்டியவை*.')} />
+              <Reveal delay={0.2}><Link to="/faq" className="btn btn-ghost">{t('All FAQs', ta.home.allFaqs)} <ArrowUpRight /></Link></Reveal>
             </div>
             <FaqList items={faqItems} />
           </div>
@@ -126,8 +134,6 @@ export default function ServicePage({ slug }) {
           <ServiceGrid division={div.id} exclude={slug} />
         </div>
       </section>
-
-      <ContactStrip title={`Talk to *${div.name}*.`} />
     </>
   )
 }

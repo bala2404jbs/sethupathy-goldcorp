@@ -11,6 +11,7 @@ import { BookVisitButton } from './BookingModal'
 import './sections.css'
 
 export function PageHero({ eyebrow, title, lead, image, crumbs = [], children }) {
+  const { t } = useLang()
   const ref = useRef(null)
   const { scrollYProgress } = useScroll({ target: ref, offset: ['start start', 'end start'] })
   const y = useTransform(scrollYProgress, [0, 1], ['0%', '18%'])
@@ -21,7 +22,7 @@ export function PageHero({ eyebrow, title, lead, image, crumbs = [], children })
       <motion.div className="container phero__inner" style={{ opacity: fade }}>
         <div className="phero__copy">
           <motion.nav className="crumbs" aria-label="Breadcrumb" initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.3, duration: 0.8, ease }}>
-            <Link to="/">Home</Link>
+            <Link to="/">{t('Home', ta.nav.home)}</Link>
             {crumbs.map((c) => (
               <span key={c}><ChevronRight size={14} /> {c}</span>
             ))}
@@ -40,7 +41,7 @@ export function PageHero({ eyebrow, title, lead, image, crumbs = [], children })
             animate={{ opacity: 1, clipPath: 'inset(0% 0% 0% 0% round 24px)', scale: 1 }}
             transition={{ delay: 0.45, duration: 1.3, ease }}
           >
-            <motion.img src={image} alt="" style={{ y }} />
+            <motion.img src={image} alt={title.replace(/\*/g, '')} style={{ y }} />
             <span className="phero__ring" aria-hidden="true" />
           </motion.div>
         )}
@@ -149,7 +150,7 @@ export function ServiceGrid({ exclude, division }) {
         <motion.div key={s.slug} variants={item} className="svc-cell">
           <Tilt className="svc" max={5}>
             <Link to={s.path} className="svc__link">
-              <div className="svc__img"><img src={s.image} alt="" loading="lazy" /></div>
+              <div className="svc__img"><img src={s.image} alt={s.title} loading="lazy" /></div>
               <div className="svc__body">
                 <span className="icon-badge"><Icon name={s.icon} /></span>
                 <h3 className="display svc__title">{s.title}</h3>
@@ -172,7 +173,7 @@ export function DivisionCards() {
       {divisions.map((d, i) => (
         <motion.article key={d.id} variants={item} className={`div-card div-card--${d.id}`}>
           <Link to={d.path} className="div-card__img">
-            <img src={d.image} alt="" loading="lazy" />
+            <img src={d.image} alt={d.name} loading="lazy" />
             <span className="div-card__num">0{i + 1}</span>
           </Link>
           <div className="div-card__body">
@@ -283,7 +284,7 @@ export function Prose({ eyebrow, title, paras, image, flip = false }) {
         </div>
         <div className="prose">
           {paras.map((p, i) => <Reveal key={i} delay={i * 0.08}><p className={i === 0 ? 'lead' : 'muted'}>{p}</p></Reveal>)}
-          {image && <Reveal delay={0.15}><div className="img-frame prose__img"><img src={image} alt="" loading="lazy" /></div></Reveal>}
+          {image && <Reveal delay={0.15}><div className="img-frame prose__img"><img src={image} alt={title.replace(/\*/g, '')} loading="lazy" /></div></Reveal>}
         </div>
       </div>
     </section>
