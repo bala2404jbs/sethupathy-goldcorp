@@ -1,0 +1,283 @@
+.vault3d {
+  position: relative;
+  width: 100%;
+  max-width: 560px;
+  justify-self: center;
+  display: grid;
+  grid-template-rows: auto minmax(280px, 340px) auto;
+  border-radius: 26px;
+  overflow: hidden;
+  border: 1px solid var(--glass-border);
+  background: radial-gradient(75% 75% at 50% 45%, rgba(217, 178, 95, 0.16), rgba(11, 10, 8, 0.94) 74%);
+  box-shadow: inset 0 1px 0 rgba(246, 220, 155, 0.2), 0 34px 70px -28px var(--shadow);
+  transition: background .45s var(--ease);
+}
+:root[data-theme='light'] .vault3d {
+  background: radial-gradient(75% 75% at 50% 45%, rgba(217, 178, 95, 0.24), #efe7d6 75%);
+}
+.vault3d--daylight {
+  background: radial-gradient(80% 80% at 50% 42%, rgba(226, 236, 250, 0.24), rgba(20, 23, 28, 0.94) 75%);
+}
+:root[data-theme='light'] .vault3d--daylight {
+  background: radial-gradient(80% 80% at 50% 42%, rgba(255, 255, 255, 0.72), #e5eaf1 75%);
+}
+.vault3d--midnight {
+  background: radial-gradient(65% 65% at 50% 44%, rgba(184, 117, 40, 0.16), #050403 74%) !important;
+}
+.vault3d--compact { max-width: 480px; }
+@media (max-width: 860px) {
+  .vault3d { max-width: 100%; grid-template-rows: auto minmax(260px, 310px) auto; }
+}
+
+.vault3d__glow {
+  position: absolute; inset: 14%;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(246, 220, 155, 0.24), transparent 65%);
+  filter: blur(26px);
+  pointer-events: none;
+}
+.vault3d__frame {
+  position: absolute;
+  inset: 9px;
+  border-radius: 19px;
+  border: 1px solid rgba(246, 220, 155, 0.14);
+  pointer-events: none;
+  z-index: 1;
+}
+.vault3d--daylight .vault3d__glow {
+  background: radial-gradient(circle, rgba(220, 235, 255, 0.24), transparent 65%);
+}
+.vault3d--midnight .vault3d__glow {
+  background: radial-gradient(circle, rgba(217, 178, 95, 0.14), transparent 60%);
+}
+
+/* Top Toolbar */
+.vault3d__top {
+  position: relative;
+  z-index: 3;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 12px 4px;
+}
+.vault3d__tabs {
+  display: inline-flex;
+  flex-wrap: nowrap;
+  overflow-x: auto;
+  max-width: 100%;
+  scrollbar-width: none;
+  padding: 3px;
+  border-radius: 999px;
+  background: rgba(14, 12, 10, 0.84);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(246, 220, 155, 0.24);
+  gap: 2px;
+}
+.vault3d__tabs::-webkit-scrollbar { display: none; }
+.vault3d__tabs button {
+  padding: 5px 9px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 600;
+  color: #c9c1b2;
+  white-space: nowrap;
+  transition: color .25s, background .25s;
+}
+.vault3d__tabs button:hover { color: #f4efe6; }
+.vault3d__tabs button.on {
+  background: var(--gold-grad);
+  color: #1a1408;
+}
+
+.vault3d__tools {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  flex: none;
+}
+.vault3d__iconbtn {
+  height: 30px;
+  min-width: 30px;
+  padding: 0 8px;
+  border-radius: 999px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  background: rgba(14, 12, 10, 0.84);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(246, 220, 155, 0.24);
+  color: #f6dc9b;
+  font-size: 10px;
+  font-weight: 600;
+  transition: border-color .25s, background .25s, color .25s;
+}
+.vault3d__iconbtn:hover { border-color: #f6dc9b; }
+.vault3d__iconbtn.is-on {
+  background: var(--gold-grad);
+  color: #1a1408;
+  border-color: transparent;
+}
+@media (max-width: 560px) { .vault3d__lightbtn span { display: none; } }
+
+/* Dedicated Unobstructed 3D Stage */
+.vault3d__stage {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  min-height: 260px;
+}
+.vault3d__canvas {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  cursor: grab;
+  touch-action: pan-y;
+}
+.vault3d__canvas:active { cursor: grabbing; }
+.vault3d__canvas canvas { display: block; width: 100%; height: 100%; }
+
+/* Projected 3D Craft Hotspots */
+.vault3d__pins {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 4;
+}
+.vault3d__pin {
+  position: absolute;
+  top: 0; left: 0;
+  will-change: transform;
+  pointer-events: none;
+}
+.vault3d__pin.is-open { z-index: 8; }
+.vault3d__dot {
+  pointer-events: auto;
+  transform: translate(-50%, -50%);
+  width: 24px; height: 24px;
+  border-radius: 50%;
+  display: grid; place-items: center;
+  background: rgba(14, 12, 10, 0.86);
+  border: 1px solid rgba(246, 220, 155, 0.85);
+  color: #f6dc9b;
+  font-family: var(--mono);
+  font-size: 10px;
+  font-weight: 600;
+  box-shadow: 0 0 0 0 rgba(246, 220, 155, 0.45);
+  animation: pinPulse 2.4s infinite;
+  transition: transform .25s var(--ease), background .25s;
+}
+.vault3d__dot:hover,
+.vault3d__pin.is-open .vault3d__dot {
+  transform: translate(-50%, -50%) scale(1.12);
+  background: var(--gold-grad);
+  color: #1a1408;
+  border-color: transparent;
+}
+@keyframes pinPulse {
+  70% { box-shadow: 0 0 0 9px rgba(246, 220, 155, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(246, 220, 155, 0); }
+}
+.vault3d__pop {
+  pointer-events: auto;
+  position: absolute;
+  left: 16px;
+  top: -12px;
+  width: 196px;
+  padding: 10px 12px;
+  border-radius: 14px;
+  background: rgba(14, 12, 10, 0.92);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(246, 220, 155, 0.36);
+  box-shadow: 0 18px 40px -12px rgba(0, 0, 0, 0.75);
+  color: #f4efe6;
+}
+/* Auto-flip popup inward when pin is near right or bottom edge */
+.vault3d__pin[data-flip-x='1'] .vault3d__pop { left: auto; right: 16px; }
+.vault3d__pin[data-flip-y='1'] .vault3d__pop { top: auto; bottom: 14px; }
+.vault3d__pop strong {
+  display: block;
+  font-size: 11px;
+  font-weight: 700;
+  color: #f6dc9b;
+  margin-bottom: 3px;
+}
+.vault3d__pop p {
+  margin: 0;
+  font-size: 11px;
+  line-height: 1.4;
+  color: #c9c1b2;
+}
+
+/* Bottom Control Dock */
+.vault3d__hud {
+  position: relative;
+  z-index: 3;
+  margin: 0 12px 12px;
+  display: grid;
+  gap: 8px;
+  padding: 10px 14px;
+  border-radius: 16px;
+  background: rgba(14, 12, 10, 0.86);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(246, 220, 155, 0.24);
+  color: #f4efe6;
+}
+.vault3d__meta {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 6px 12px;
+}
+.vault3d__hud strong {
+  font-size: 14px; font-weight: 700; letter-spacing: -0.01em; line-height: 1.1;
+  background: linear-gradient(120deg, #d9b25f, #f6dc9b, #d9b25f);
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+}
+.vault3d__hud span { font-size: 11px; color: #c9c1b2; }
+
+.vault3d__controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.vault3d__metals {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  padding: 3px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(246, 220, 155, 0.2);
+}
+.vault3d__swatch {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 8px;
+  border-radius: 999px;
+  font-size: 10px;
+  font-weight: 600;
+  color: #c9c1b2;
+  transition: background .25s, color .25s;
+}
+.vault3d__swatch i {
+  width: 9px; height: 9px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+}
+.vault3d__swatch:hover { color: #f4efe6; }
+.vault3d__swatch.on {
+  background: rgba(246, 220, 155, 0.2);
+  color: #f6dc9b;
+}

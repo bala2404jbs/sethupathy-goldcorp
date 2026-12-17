@@ -1,0 +1,152 @@
+/* Rate Bar */
+.ratebar {
+  display: grid;
+  gap: 16px;
+  border-radius: 26px;
+  border-color: var(--glass-border);
+  background: radial-gradient(80% 140% at 100% 0%, rgba(217, 178, 95, 0.14), transparent 60%), linear-gradient(180deg, var(--surface), var(--surface-2));
+}
+.ratebar__head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+}
+.ratebar__note { font-size: 12px; color: var(--ink-3); }
+.ratebar__grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr)) auto;
+  gap: 12px;
+  align-items: center;
+}
+@media (max-width: 860px) { .ratebar__grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } .ratebar__cta { grid-column: 1 / -1; justify-content: center; } }
+@media (max-width: 560px) { .ratebar__grid { grid-template-columns: 1fr; } }
+.ratebar__item {
+  position: relative;
+  overflow: hidden;
+  padding: 12px 16px;
+  border-radius: 16px;
+  border: 1px solid var(--line);
+  background: var(--surface-2);
+  display: grid;
+  gap: 3px;
+}
+.ratebar__item::before {
+  content: '';
+  position: absolute;
+  inset: -20% -60%;
+  background: linear-gradient(115deg, transparent 38%, rgba(246, 220, 155, 0.18) 50%, transparent 62%);
+  transform: translateX(-110%);
+  transition: transform .85s var(--ease);
+  pointer-events: none;
+}
+.ratebar__item:hover::before { transform: translateX(110%); }
+.ratebar__item small { font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--ink-3); }
+.ratebar__item strong { font-size: 22px; font-weight: 700; color: var(--gold-hi); line-height: 1.1; }
+
+/* HUID & BIS Hallmark Decoder */
+.huid {
+  display: grid;
+  grid-template-columns: 1fr 1.05fr;
+  gap: clamp(20px, 3vw, 40px);
+  align-items: center;
+  border-radius: 28px;
+}
+@media (max-width: 820px) { .huid { grid-template-columns: 1fr; } }
+.huid__stamps {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 18px;
+}
+.huid__stamp {
+  position: relative;
+  padding: 10px 18px;
+  border-radius: 14px;
+  border: 1px solid var(--line);
+  background: var(--surface-2);
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ink-2);
+  transition: color .3s, border-color .3s;
+}
+.huid__stamp span { position: relative; z-index: 1; }
+.huid__stamp.on { color: var(--on-gold); border-color: transparent; }
+.huid__bg {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: var(--gold-grad);
+  z-index: 0;
+}
+.huid__detail {
+  padding: clamp(18px, 2.4vw, 28px);
+  border-radius: 20px;
+  border: 1px solid var(--glass-border);
+  background: radial-gradient(90% 100% at 100% 0%, rgba(217, 178, 95, 0.14), transparent 60%), var(--surface-2);
+  display: grid;
+  gap: 10px;
+}
+.huid__badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 10px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+
+/* Trust & Scenarios */
+.trustcard { display: grid; gap: 12px; align-content: start; }
+.trustcard h3 { margin: 4px 0 0; font-size: 22px; }
+.scenarios { display: grid; gap: 14px; }
+.scenarios__head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+}
+.scenarios__sub { font-size: 11px; color: var(--ink-3); letter-spacing: 0.08em; }
+.scenario { display: grid; gap: 10px; align-content: start; }
+.scenario__top {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+}
+.scenario__loc {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 11px;
+  color: var(--gold);
+  font-weight: 600;
+}
+.scenario__metric {
+  padding: 3px 9px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  font-size: 10px;
+  color: var(--ok);
+}
+.scenario__svc { font-size: 10px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--ink-3); }
+.scenario h4 { margin: 0; }
+
+.truststrip {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 14px;
+  padding: 18px 22px;
+  border-radius: 22px;
+}
+.truststrip__badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}

@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/png" href="/favicon.png" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#0b0a08" />
+    <script>
+      // Apply saved theme and language before first paint to prevent flashes.
+      (function () {
+        var t = 'dark'
+        var l = 'en'
+        try {
+          t = localStorage.getItem('theme') || (matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark')
+          l = localStorage.getItem('lang') || 'en'
+        } catch (e) {}
+        document.documentElement.dataset.theme = t
+        document.documentElement.dataset.lang = l
+        document.documentElement.lang = l
+      })()
+    </script>
+    <title>Sethupathy Goldcorp · Best Gold Buyer in Coimbatore</title>
+    <meta name="description" content="Sethupathy Goldcorp buys gold, silver and diamonds in Coimbatore at transparent, XRF-tested prices with instant payment. Gold release, loan takeover and EMI buyback." />
+    <meta property="og:title" content="Sethupathy Goldcorp · Best Gold Buyer" />
+    <meta property="og:description" content="Instant cash for gold, silver and diamonds. XRF-tested, transparent, paid on the spot." />
+    <meta property="og:image" content="/img/hero-necklace.webp" />
+    <link rel="canonical" href="https://sethupathy.com/" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "JewelryStore",
+        "name": "Sethupathy Goldcorp",
+        "description": "Gold, silver and diamond buyer, gold loans, gold loan takeover, and hallmarked jewellery showroom in Gandhipuram, Coimbatore.",
+        "url": "https://sethupathy.com",
+        "telephone": "+919600529999",
+        "email": "info@sethupathy.com",
+        "address": {
+          "@type": "PostalAddress",
+          "streetAddress": "No. 242, Sowma Complex, Ground Floor, Cross Cut Road, 2nd Street, Gandhipuram",
+          "addressLocality": "Coimbatore",
+          "addressRegion": "Tamil Nadu",
+          "postalCode": "641012",
+          "addressCountry": "IN"
+        },
+        "areaServed": ["Coimbatore", "Tirupur", "Pollachi", "Mettupalayam"],
+        "sameAs": ["https://www.facebook.com/sethupathy.goldcorp.9"]
+      }
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Figtree:ital,wght@0,300..900;1,300..900&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600&family=Noto+Sans+Tamil:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>

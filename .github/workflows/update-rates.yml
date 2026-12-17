@@ -1,0 +1,70 @@
+name: Daily Gold & Silver Rate Sync
+
+on:
+  schedule:
+    - cron: '15 4 * * *' # 9:45 AM IST daily
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  update-rates:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Fetch daily gold & silver INR spot rates
+        env:
+          GOLDAPI_KEY: ${{ secrets.GOLDAPI_KEY }}
+        run: |
+          node -e '
+            const fs = require("fs");
+            const OZ = 31.1035;
+            (async () => {
+              let out;
+              if (process.env.GOLDAPI_KEY) {
+                const headers = { "x-access-token": process.env.GOLDAPI_KEY };
+                const [gr, sr] = await Promise.all([
+                  fetch("https://www.goldapi.io/api/XAU/INR", { headers }),
+                  fetch("https://www.goldapi.io/api/XAG/INR", { headers }),
+                ]);
+                if (gr.ok && sr.ok) {
+                  const [g, s] = await Promise.all([gr.json(), sr.json()]);
+                  const gold24k = Math.round(g.price_gram_24k || g.price / OZ);
+                  out = { gold24k, gold22k: Math.round(g.price_gram_22k || gold24k * 0.916), silver: Math.round(s.price_gram_24k || s.price / OZ), source: "goldapi.io" };
+                }
+              }
+              if (!out) {
+                const [xr, sr, fxr] = await Promise.all([
+                  fetch("https://api.gold-api.com/price/XAU"),
+                  fetch("https://api.gold-api.com/price/XAG"),
+                  fetch("https://open.er-api.com/v6/latest/USD"),
+                ]);
+                const [x, s, fx] = await Promise.all([xr.json(), sr.json(), fxr.json()]);
+                const inr = fx?.rates?.INR;
+                if (!inr || !x?.price || !s?.price) throw new Error("Missing spot fields");
+                const gold24k = Math.round((x.price * inr) / OZ);
+                out = { gold24k, gold22k: Math.round(gold24k * 0.916), silver: Math.round((s.price * inr) / OZ), source: "world-spot" };
+              }
+              out.updatedAt = new Date().toISOString();
+              fs.writeFileSync("public/rates.json", JSON.stringify(out, null, 2) + "\n");
+              console.log("Updated public/rates.json:", out);
+            })();
+          '
+
+      - name: Commit updated rates
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add public/rates.json
+          if ! git diff --cached --quiet; then
+            git commit -m "chore: daily gold & silver rate sync"
+            git push
+          else
+            echo "No rate changes"
+          fi
