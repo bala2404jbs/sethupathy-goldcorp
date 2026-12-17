@@ -106,3 +106,13 @@
 .beware__q { font-size: clamp(34px, calc(4.8vw - 2px), 72px); line-height: 1.02; margin: 0; max-width: 15ch; }
 .beware__sig { font-family: var(--serif); font-weight: 400; font-size: clamp(22px, calc(2.4vw - 2px), 32px); margin: 0; }
 @media (max-width: 960px) { .hero__ring { display: none; } }
+
+:root[data-lang='ta'] .hero__title { max-width: 20ch; }
+:root[data-lang='ta'] .hero__facts { gap: 10px 20px; font-size: 11.5px; }
+:root[data-lang='ta'] .hero__chip { width: 124px; }
+:root[data-lang='ta'] .hero__chip span { font-size: 9px; letter-spacing: 0.02em; line-height: 1.25; padding: 0 10px; }
+:root[data-lang='ta'] .scrolltext { font-size: clamp(18px, calc(1.9vw + 1px), 28px); line-height: 1.48; letter-spacing: 0; }
+:root[data-lang='ta'] .bento__hero h3 { max-width: 28ch; }
+:root[data-lang='ta'] .stat strong { font-size: clamp(26px, calc(3vw + 2px), 46px); letter-spacing: -0.02em; }
+:root[data-lang='ta'] .hgal__body h3 { font-size: clamp(18px, calc(1.7vw - 1px), 22px); line-height: 1.3; }
+:root[data-lang='ta'] .beware__q { font-size: clamp(24px, calc(3.2vw + 2px), 46px); line-height: 1.25; max-width: 22ch; }

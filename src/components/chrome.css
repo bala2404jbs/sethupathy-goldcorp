@@ -11,7 +11,7 @@
 .brand--lg .brand__name { font-size: 24px; }
 
 .nav__links { display: flex; align-items: center; gap: 6px; padding: 6px; border: 1px solid var(--glass-border); border-radius: 999px; background: var(--nav-bg); backdrop-filter: blur(18px) saturate(140%); -webkit-backdrop-filter: blur(18px) saturate(140%); box-shadow: inset 0 1px 0 rgba(246, 220, 155, 0.1); }
-.nav__link { position: relative; display: inline-flex; align-items: center; gap: 6px; padding: 9px 18px; border-radius: 999px; font-size: 13px; font-weight: 500; color: var(--ink-2); transition: color .3s, background .3s; }
+.nav__link { position: relative; display: inline-flex; align-items: center; gap: 6px; padding: 9px 16px; border-radius: 999px; font-size: 13px; font-weight: 500; color: var(--ink-2); white-space: nowrap; flex-shrink: 0; transition: color .3s, background .3s; }
 .nav__link:hover, .nav__link.active, .nav__link.is-open { color: var(--ink); }
 .nav__link svg { transition: transform .4s var(--ease); }
 .nav__link.is-open svg { transform: rotate(180deg); }
@@ -19,10 +19,10 @@
 .nav__link.active { color: var(--gold-hi); }
 .nav__link:not(.active):hover { background: var(--surface); }
 .nav__pill { position: absolute; inset: 0; z-index: 0; border-radius: 999px; background: linear-gradient(180deg, rgba(217,178,95,0.22), rgba(217,178,95,0.08)); border: 1px solid rgba(217,178,95,0.45); box-shadow: inset 0 1px 0 rgba(246,220,155,0.25), 0 6px 18px -8px rgba(217,178,95,0.5); }
-.nav__cta { display: flex; align-items: center; gap: 12px; }
-.nav__phone { display: inline-flex; align-items: center; gap: 8px; padding: 11px 18px; border-radius: 999px; background: var(--gold-grad); background-size: 200% auto; color: var(--on-gold); font-weight: 600; font-size: 12px; transition: background-position .8s var(--ease); }
+.nav__cta { display: flex; align-items: center; gap: 12px; flex-shrink: 0; }
+.nav__phone { display: inline-flex; align-items: center; gap: 8px; padding: 11px 18px; border-radius: 999px; background: var(--gold-grad); background-size: 200% auto; color: var(--on-gold); font-weight: 600; font-size: 12px; white-space: nowrap; flex-shrink: 0; transition: background-position .8s var(--ease); }
 .nav__phone:hover { background-position: 100% center; }
-.nav__book { display: inline-flex; align-items: center; gap: 7px; padding: 10px 15px; border-radius: 999px; border: 1px solid var(--line-strong); color: var(--ink); font-weight: 600; font-size: 12px; background: var(--surface-2); transition: border-color .3s, color .3s, background .3s; }
+.nav__book { display: inline-flex; align-items: center; gap: 7px; padding: 10px 15px; border-radius: 999px; border: 1px solid var(--line-strong); color: var(--ink); font-weight: 600; font-size: 12px; white-space: nowrap; flex-shrink: 0; background: var(--surface-2); transition: border-color .3s, color .3s, background .3s; }
 .nav__book svg { color: var(--gold); }
 .nav__book:hover { border-color: var(--gold); color: var(--gold-hi); background: var(--tint); }
 .nav__burger { display: none; width: 46px; height: 46px; border-radius: 50%; border: 1px solid var(--line-strong); place-items: center; position: relative; z-index: 60; }
@@ -32,6 +32,23 @@
   .nav__burger { display: grid; }
   .nav__phone span, .nav__book span { display: none; }
   .nav__phone, .nav__book { padding: 0; width: 46px; height: 46px; justify-content: center; }
+}
+:root[data-lang='ta'] .brand__name { font-size: 16px; }
+:root[data-lang='ta'] .brand__sub { font-size: 8.5px; letter-spacing: 0.03em; }
+:root[data-lang='ta'] .nav__row { gap: 14px; }
+:root[data-lang='ta'] .nav__links { gap: 2px; padding: 5px; }
+:root[data-lang='ta'] .nav__link { padding: 8px 12px; font-size: 12px; }
+:root[data-lang='ta'] .nav__cta { gap: 8px; }
+:root[data-lang='ta'] .nav__book { padding: 9px 13px; font-size: 11.5px; }
+:root[data-lang='ta'] .nav__phone { padding: 10px 14px; font-size: 11.5px; }
+@media (max-width: 1320px) {
+  :root[data-lang='ta'] .nav__row { height: 72px; }
+  :root[data-lang='ta'] .nav__links { display: none; }
+  :root[data-lang='ta'] .nav__burger { display: grid; }
+  :root[data-lang='ta'] .nav__phone span,
+  :root[data-lang='ta'] .nav__book span { display: none; }
+  :root[data-lang='ta'] .nav__phone,
+  :root[data-lang='ta'] .nav__book { padding: 0; width: 44px; height: 44px; justify-content: center; }
 }
 
 .mega { position: absolute; top: 100%; left: 0; right: 0; z-index: 2; background: var(--menu-bg); border-bottom: 1px solid var(--line); box-shadow: 0 40px 80px -20px var(--shadow); }
